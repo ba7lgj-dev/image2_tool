@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>图片生成队列 Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel control-panel" aria-labelledby="page-title">
+        <div class="heading-row">
+          <div>
+            <p class="eyebrow">Local image queue</p>
+            <h1 id="page-title">图片生成队列</h1>
+          </div>
+          <span class="status-pill" id="status-pill">空闲</span>
+        </div>
+
+        <form id="generate-form" class="form-grid">
+          <label class="field">
+            <span>API Key</span>
+            <input
+              id="api-key"
+              name="apiKey"
+              type="password"
+              autocomplete="off"
+              placeholder="Bearer 后面的 API-KEY"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Prompt</span>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="5"
+              required
+            >a tiny red circle on a white background</textarea>
+          </label>
+
+          <label class="remember-row">
+            <input id="remember-key" type="checkbox" />
+            <span>只在当前浏览器保存 API Key，方便重复测试</span>
+          </label>
+
+          <div class="button-row">
+            <button id="submit-button" class="primary-button" type="submit">
+              加入队列
+            </button>
+            <button id="cancel-queued-button" class="secondary-button" type="button">
+              中断未开始队列
+            </button>
+          </div>
+        </form>
+
+        <div class="progress-area" id="progress-area" hidden>
+          <div class="progress-bar" aria-hidden="true">
+            <span></span>
+          </div>
+          <p>
+            当前任务正在等待接口响应，已运行
+            <strong id="elapsed">0s</strong>
+          </p>
+        </div>
+
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Preview</p>
+            <h2 id="result-title">最新生成结果</h2>
+          </div>
+        </div>
+
+        <div class="image-stage" id="image-stage">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p>队列里有任务成功后，最新图片会显示在这里。</p>
+          </div>
+          <img id="result-image" alt="生成的图片预览" hidden />
+        </div>
+
+        <dl class="save-list" id="save-list" hidden>
+          <div>
+            <dt>最新响应</dt>
+            <dd id="latest-response-path"></dd>
+          </div>
+          <div>
+            <dt>最新图片</dt>
+            <dd id="latest-image-path"></dd>
+          </div>
+          <div>
+            <dt>历史记录</dt>
+            <dd id="history-path"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel queue-panel" aria-labelledby="queue-title">
+        <div class="queue-header">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2 id="queue-title">请求队列</h2>
+          </div>
+          <div class="queue-stats" id="queue-stats">
+            运行 0 · 等待 0 · 成功 0 · 失败 0
+          </div>
+        </div>
+
+        <div class="queue-list" id="queue-list">
+          <div class="queue-empty" id="queue-empty">还没有任务。</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

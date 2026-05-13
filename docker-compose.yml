@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: image2-tool-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: image2_root_password
+      MYSQL_DATABASE: image2_tool
+      MYSQL_USER: image2_app
+      MYSQL_PASSWORD: image2_app_password
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - image2_tool_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-pimage2_root_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: image2-tool-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - image2_tool_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  image2_tool_mysql:
+  image2_tool_redis:
